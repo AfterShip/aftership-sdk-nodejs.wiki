@@ -11,6 +11,14 @@ lib/
         |--- error.js
         |--- error_enum.js
 ```
+
+# Overview
+
+This SDK make use of `request.js`, to make the aftership API call simplier. 
+
+`aftership.js` is the class to create the core instance and store the config. It has a public function `aftership.call(method, path, options, callback)`. Everytime you call it, it will create a payload, by the `payload.js` pass to `handler.js`, which will handle the payload with its retry policy, and return the err/result to the callback.
+
+
 # Function pseudocode
 
 ## aftership.js
