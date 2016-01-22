@@ -40,13 +40,15 @@ This SDK make use of `request.js`, to make the aftership API call simplier.
   - PUT(...)
   - DEL(...)
 
-#### call(method, path, options, callback) - Public instance function for making request 
+#### call(method, path, options, callback)
+> Public instance function for making request 
 
 1. options is optional, shift the argument list if options is not defined
 2. construct the payload, by `Payload()` class
 3. handle the payload, by `Handler.handlePayload()`
 
-#### _errorHandling(api_key, options) - Private instance function for verify the constructer params
+#### _errorHandling(api_key, options)
+> Private instance function for verify the constructer params
 
 1. Throw SDK error if api_key is of incorrect type
 2. Throw SDK error if any fields of options is of incorrect type
@@ -65,7 +67,8 @@ This SDK make use of `request.js`, to make the aftership API call simplier.
 5. Add `retry_count = 0` if `retry` is true
 6. return the `payload`
 
-#### _errorHandling(method, path, options) - Private instance function for verify the constructer params
+#### _errorHandling(method, path, options)
+> Private instance function for verify the constructer params
 
 1. Throw SDK error if method is of incorrect type
 2. Throw SDK error if path is of incorrect type
@@ -73,7 +76,8 @@ This SDK make use of `request.js`, to make the aftership API call simplier.
 
 ## handler.js
 
-#### handlePayload(aftership, payload, callback) - static function for handle the payload
+#### handlePayload(aftership, payload, callback)
+> Public static function for handle the payload
 
 1. Use the `aftership.request`, call it with `payload.request_obejct`
 2. if `request` return error
@@ -88,21 +92,24 @@ This SDK make use of `request.js`, to make the aftership API call simplier.
     - if `raw` is true, return the JSON.stringify response
     - else, return the object response
 
-#### _retryRequestError(aftership, payload, err, callback) - static function for retry request error
+#### _retryRequestError(aftership, payload, err, callback)
+> Private static function for retry request error
 
 1. if `retry` is true && retry_count < 5
   - payload.retry_count++
   - call `Handler.handlePayload()` with the same payload after 1 second
 2. else, return `Request` error object to the callback
 
-#### _retryTooManyRequestError(aftership, payload, body, callback) - static function for retry 429 error
+#### _retryTooManyRequestError(aftership, payload, body, callback)
+> Private static function for retry 429 error
 
 1. if `aftership.rate` is true
   - calculate the `timeout`, with the current time and `aftership.rate_limit.reset`
   - call `Handler.handlePayload()` with the same payload after `timeout` second
 2. else, return `API` error object to the callback
 
-#### _retryApiError(aftership, payload, body, callback) - static function for retry API error (>=500)
+#### _retryApiError(aftership, payload, body, callback)
+> Private static function for retry API error (>=500)
 
 1. if `retry` is true && retry_count < 5
   - payload.retry_count++
